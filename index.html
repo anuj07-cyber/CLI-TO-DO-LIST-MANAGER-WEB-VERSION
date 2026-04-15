@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- <video autoplay muted loop class="background-video">
+        <source src="background.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video> -->
+    <div class="floating-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+    <div class="app-shell">
+        <header class="app-header">
+            <div>
+                <h1>To-Do List</h1>
+                <p>Simple task manager with due dates, completed tasks, and alerts.</p>
+            </div>
+            <div class="header-badge">Website Version</div>
+        </header>
+
+        <section class="task-form-card">
+            <div id="taskForm" class="task-form">
+                <div class="form-row">
+                    <label for="taskDescription">Task description</label>
+                    <input id="taskDescription" type="text" placeholder="Enter your task" required>
+                </div>
+                <div class="form-row">
+                    <label for="taskCategory">Category</label>
+                    <select id="taskCategory">
+                        <option value="">No Category</option>
+                        <option value="General">General</option>
+                        <option value="Work">Work</option>
+                        <option value="Personal">Personal</option>
+                        <option value="Urgent">Urgent</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <label for="taskDueDate">Due date & time</label>
+                    <input id="taskDueDate" type="datetime-local">
+                </div>
+                <button type="button" id="addButton" class="primary-button">Add Task</button>
+            </div>
+        </section>
+
+        <section class="alerts" id="alertsContainer"></section>
+
+        <section class="search-and-actions">
+            <div class="search-bar">
+                <input id="searchInput" type="text" placeholder="Search tasks...">
+            </div>
+            <div class="action-buttons">
+                <button id="exportButton" class="secondary-button">Export Tasks</button>
+                <input id="importInput" type="file" accept=".json" class="hidden-input" title="Import tasks from JSON file">
+                <button id="importButton" class="secondary-button">Import Tasks</button>
+            </div>
+        </section>
+
+        <section class="stats-panel">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Tasks</h3>
+                    <span id="totalTasks">0</span>
+                </div>
+                <div class="stat-card">
+                    <h3>Completed</h3>
+                    <span id="completedTasks">0</span>
+                </div>
+                <div class="stat-card">
+                    <h3>Pending</h3>
+                    <span id="pendingTasks">0</span>
+                </div>
+                <div class="stat-card">
+                    <h3>Overdue</h3>
+                    <span id="overdueTasks">0</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="tasks-panel">
+            <div class="tasks-header">
+                <h2>Your Tasks</h2>
+                <button id="clearCompletedButton" class="secondary-button">Clear Completed</button>
+            </div>
+            <div id="tasksList" class="tasks-list"></div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
